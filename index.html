@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hangman Game</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="game-container">
+        <h1>Hangman</h1>
+        
+        <div class="game-box">
+            <div class="hangman-box">
+                <svg height="250" width="200" class="hangman-svg">
+                    <!-- Stand -->
+                    <line x1="60" y1="20" x2="140" y2="20" />
+                    <line x1="140" y1="20" x2="140" y2="50" />
+                    <line x1="60" y1="20" x2="60" y2="230" />
+                    <line x1="20" y1="230" x2="100" y2="230" />
+                    <!-- Head -->
+                    <circle cx="140" cy="70" r="20" class="hangman-part" />
+                    <!-- Body -->
+                    <line x1="140" y1="90" x2="140" y2="150" class="hangman-part" />
+                    <!-- Arms -->
+                    <line x1="140" y1="120" x2="110" y2="100" class="hangman-part" />
+                    <line x1="140" y1="120" x2="170" y2="100" class="hangman-part" />
+                    <!-- Legs -->
+                    <line x1="140" y1="150" x2="110" y2="180" class="hangman-part" />
+                    <line x1="140" y1="150" x2="170" y2="180" class="hangman-part" />
+                </svg>
+            </div>
+            <div id="word-display" class="word-display">
+                <!-- Letters will be generated here -->
+            </div>
+        </div>
+        
+        <div id="wrong-guesses" class="wrong-guesses-container">
+            <h3>Incorrect Guesses:</h3>
+            <span id="wrong-letters"></span>
+        </div>
+
+        <div id="keyboard" class="keyboard"></div>
+    </div>
+
+    <!-- Game Over Modal -->
+    <div id="game-over-modal" class="modal-backdrop hidden">
+        <div class="modal-content">
+            <h2 id="modal-message"></h2>
+            <p>The word was: <strong id="correct-word"></strong></p>
+            <button id="play-again-btn">Play Again</button>
+        </div>
+    </div>
+
+    <script src="script.js" defer></script>
+</body>
+</html>
